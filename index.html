@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="format-detection" content="telephone=no">
+<title>Classes</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com data:; img-src 'self' data: blob:; connect-src 'self' blob: https://script.google.com https://script.googleusercontent.com https://fonts.googleapis.com https://fonts.gstatic.com; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#0b1416">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Classes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="apple-touch-startup-image" href="start-1260x2736.png" media="(device-width:420px) and (device-height:912px) and (-webkit-device-pixel-ratio:3) and (orientation:portrait)">
+<link rel="stylesheet" href="native.css">
+</head>
+<body>
+<div id="splash" aria-hidden="true">
+  <div class="sp-bg"></div>
+  <div class="sp-grid"></div>
+  <div class="sp-sym"><i class="g" style="left:14%;top:16%;font-size:34px;--d:0.25s">&pi;</i><i class="t" style="left:80%;top:13%;font-size:44px;--d:0.37s">&int;</i><i class="w" style="left:76%;top:25%;font-size:24px;--d:0.49s">&radic;x</i><i class="t" style="left:8%;top:25%;font-size:32px;--d:0.61s">&sum;</i><i class="w" style="left:7%;top:71%;font-size:20px;--d:0.73s">sin&nbsp;&theta;</i><i class="g" style="left:84%;top:69%;font-size:28px;--d:0.85s">x&sup2;</i><i class="t" style="left:55%;top:20%;font-size:34px;--d:0.97s">&infin;</i><i class="g" style="left:36%;top:11%;font-size:18px;--d:1.09s">dy/dx</i></div>
+  <div class="sp-glow"></div>
+  <svg class="sp-ring" viewBox="0 0 400 400">
+    <g class="r1"><circle cx="200" cy="200" r="188"/></g>
+    <circle class="r2" cx="200" cy="200" r="170" pathLength="100"/>
+    <g class="o1"><circle cx="200" cy="30" r="8" fill="#F2BC45"/></g>
+    <g class="o2"><circle cx="200" cy="12" r="5" fill="#7fe0e4"/><circle cx="200" cy="388" r="5" fill="#ff8f6b"/></g>
+  </svg>
+  <div class="sp-logo"></div>
+  <svg class="sp-w c" viewBox="0 0 1600 300" preserveAspectRatio="none"><path class="f" d="M0 60Q100 -10 200 60T400 60T600 60T800 60T1000 60T1200 60T1400 60T1600 60V300H0Z"/><path class="l" d="M0 60Q100 -10 200 60T400 60T600 60T800 60T1000 60T1200 60T1400 60T1600 60"/></svg>
+  <svg class="sp-w t" viewBox="0 0 1600 300" preserveAspectRatio="none"><path class="f" d="M0 60Q100 -10 200 60T400 60T600 60T800 60T1000 60T1200 60T1400 60T1600 60V300H0Z"/><path class="l" d="M0 60Q100 -10 200 60T400 60T600 60T800 60T1000 60T1200 60T1400 60T1600 60"/></svg>
+  <svg class="sp-w g" viewBox="0 0 1600 300" preserveAspectRatio="none"><path class="f" d="M0 60Q100 -10 200 60T400 60T600 60T800 60T1000 60T1200 60T1400 60T1600 60V300H0Z"/><path class="l" d="M0 60Q100 -10 200 60T400 60T600 60T800 60T1000 60T1200 60T1400 60T1600 60"/></svg>
+</div>
+<div id="shell">
+  <p id="shell-msg" role="status"></p>
+  <form id="shell-setup" hidden>
+    <h1>Connect to your sheet</h1>
+    <p>Paste the two values from your Google script. You only do this once.</p>
+    <label for="su-url">Connection link</label>
+    <input id="su-url" type="url" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="https://script.google.com/macros/s/&hellip;/exec">
+    <label for="su-key">Secret key</label>
+    <input id="su-key" type="password" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false">
+    <p id="su-err" role="alert"></p>
+    <button type="submit">Connect</button>
+  </form>
+  <button id="shell-retry" type="button" hidden>Try again</button>
+</div>
+<script src="native.js"></script>
+<script src="web.js"></script>
+</body>
+</html>

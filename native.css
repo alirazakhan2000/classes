@@ -1,0 +1,70 @@
+/* The app's own page brings its own styles and safe-area spacing.
+   This file covers the opening screen and makes touch feel native. */
+html,body{margin:0;background:#0b1416;color:#eef5f5;-webkit-text-size-adjust:100%}
+body{overscroll-behavior-y:none;-webkit-tap-highlight-color:transparent}
+button,a,nav,.hero,.stat,.pill,.chip{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;touch-action:manipulation}
+input,select{-webkit-user-select:text;user-select:text}
+input[type=date],input[type=time]{-webkit-appearance:none;appearance:none}
+#shell{box-sizing:border-box;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;justify-content:center;gap:16px;max-width:420px;margin:0 auto;
+  padding:calc(24px + env(safe-area-inset-top)) 24px calc(24px + env(safe-area-inset-bottom));font:16px/1.5 -apple-system,system-ui,sans-serif}
+/* Opening animation. Its first frame is the launch screen (assets/splash.png): same glow, same logo,
+   760 of 2732 px, scaled to the longer side. Change both together. */
+#splash{--side:max(100vw,100vh);position:fixed;inset:0;z-index:90;overflow:hidden;background:#0b1416}
+#splash.out{opacity:0;pointer-events:none;transition:opacity .45s ease}
+#splash .sp-bg,#splash .sp-glow,#splash .sp-logo{position:absolute;left:50%;top:50%}
+.sp-bg{width:var(--side);height:var(--side);margin:calc(var(--side)/-2) 0 0 calc(var(--side)/-2);background:radial-gradient(circle closest-side,#1f7a80 0,#0f3f46 55%,#0b1416 100%)}
+.sp-glow{width:320px;height:320px;margin:-160px 0 0 -160px;background:radial-gradient(circle closest-side,rgba(242,188,69,.22),rgba(242,188,69,0));opacity:0;animation:sp-glow 2.8s .2s ease-in-out infinite}
+.sp-logo{width:calc(var(--side)*760/2732);aspect-ratio:760/201;transform:translate(-50%,-50%);background:linear-gradient(100deg,#fff 0 42%,#F2BC45 48%,#7fe0e4 54%,#fff 60% 100%) 100% 0/320% 100%;-webkit-mask:url(logo.png) center/100% 100% no-repeat;mask:url(logo.png) center/100% 100% no-repeat;animation:sp-shine 2.4s .25s ease-in-out infinite}
+.sp-sym i{position:absolute;font:italic 500 1em Georgia,"Times New Roman",serif;opacity:0;animation:sp-in .7s var(--d) ease-out forwards,sp-float 4s var(--d) ease-in-out infinite alternate}
+.sp-sym .g{color:#F2BC45}.sp-sym .t{color:#7fe0e4}.sp-sym .w{color:#fff}
+.sp-grid{position:absolute;inset:0;background:linear-gradient(rgba(255,255,255,.07) 1px,transparent 1px) 0 0/36px 36px,linear-gradient(90deg,rgba(255,255,255,.07) 1px,transparent 1px) 0 0/36px 36px;opacity:0;animation:sp-show .9s .1s ease-out forwards}
+.sp-ring{position:absolute;left:50%;top:50%;width:min(92vw,42vh);height:min(92vw,42vh);transform:translate(-50%,-50%);overflow:visible;fill:none}
+.sp-ring g{transform-origin:200px 200px;opacity:0}
+.sp-ring .r1 circle{stroke:#7fe0e4;stroke-width:2;stroke-dasharray:3 12;stroke-linecap:round}
+.sp-ring .r1{animation:sp-spin 24s linear infinite reverse,sp-show .8s .5s ease-out forwards}
+.sp-ring .r2{stroke:#F2BC45;stroke-width:4;stroke-linecap:round;stroke-dasharray:0 100;transform:rotate(-90deg);transform-origin:200px 200px;opacity:0;animation:sp-draw 1.5s .15s cubic-bezier(.5,0,.2,1) forwards}
+.sp-ring .o1{animation:sp-spin 1.5s .15s cubic-bezier(.5,0,.2,1),sp-spin 6s 1.65s linear infinite,sp-dot .15s .15s forwards}
+.sp-ring .o2{animation:sp-spin 9s linear infinite reverse,sp-dot .6s .6s ease-out forwards}
+.sp-w{position:absolute;left:0;bottom:0;width:200%;opacity:0}
+.sp-w .l{fill:none;stroke-width:2.5;vector-effect:non-scaling-stroke}
+.sp-w.c{height:21vh}.sp-w.c .f{fill:rgba(255,143,107,.28)}.sp-w.c .l{stroke:#ff8f6b}
+.sp-w.t{height:17vh}.sp-w.t .f{fill:rgba(52,163,169,.6)}.sp-w.t .l{stroke:#7fe0e4}
+.sp-w.g{height:9vh}.sp-w.g .f{fill:rgba(242,188,69,.85)}.sp-w.g .l{stroke:#ffd77a}
+.sp-w.c{animation:sp-wave 11s linear infinite,sp-show .8s .1s ease-out forwards}
+.sp-w.t{animation:sp-wave 8s linear infinite reverse,sp-show .8s .2s ease-out forwards}
+.sp-w.g{animation:sp-wave 6s linear infinite,sp-show .8s .3s ease-out forwards}
+@keyframes sp-spin{to{transform:rotate(360deg)}}
+@keyframes sp-draw{0%{opacity:1;stroke-dasharray:0 100}100%{opacity:1;stroke-dasharray:100 0}}
+@keyframes sp-dot{to{opacity:1}}
+@keyframes sp-shine{from{background-position:100% 0}70%,to{background-position:0 0}}
+@keyframes sp-glow{0%,100%{opacity:0;transform:scale(.85)}50%{opacity:1;transform:scale(1.15)}}
+@keyframes sp-wave{to{transform:translateX(-50%)}}
+@keyframes sp-show{to{opacity:.9}}
+@keyframes sp-in{to{opacity:.5}}
+@keyframes sp-float{from{transform:translateY(8px) rotate(-4deg)}to{transform:translateY(-10px) rotate(5deg)}}
+@media (prefers-reduced-motion:reduce){#splash *{animation:none!important}}
+#shell{position:relative;z-index:91}
+#shell:has(#shell-setup[hidden]){justify-content:flex-end;padding-bottom:calc(23vh + env(safe-area-inset-bottom))}
+#shell:has(#shell-setup[hidden]) #shell-msg{color:#dbeeee}
+#shell [hidden]{display:none}
+#shell-msg{text-align:center;margin:0}#shell-msg:empty{display:none}
+#shell h1{font-size:28px;line-height:1.15;margin:0 0 8px}#shell p{color:#9fb8bc}
+#shell label{display:block;font-weight:600;font-size:14px;margin:14px 0 4px}
+#shell input{box-sizing:border-box;width:100%;min-height:48px;padding:8px 14px;font-size:16px;color:inherit;background:#132327;border:1.5px solid #22383d;border-radius:12px}
+#shell button{width:100%;min-height:48px;margin-top:8px;border:0;border-radius:999px;background:#1f7a80;color:#fff;font:700 16px -apple-system,system-ui,sans-serif}
+#shell #su-err{color:#ff7b72;min-height:24px;margin:8px 0 0}
+/* Keeps the clock and battery readable when the page scrolls under the notch */
+.app::before{content:"";position:fixed;inset:0 0 auto 0;height:env(safe-area-inset-top);background:#0b2f35;z-index:40}
+/* "waiting for internet" note, just above the tab bar */
+#mv-wait{position:fixed;width:max-content;left:50%;transform:translateX(-50%);bottom:calc(74px + env(safe-area-inset-bottom));z-index:4;max-width:calc(100% - 32px);box-sizing:border-box;padding:7px 14px;border-radius:14px;background:#33290f;border:1px solid #F2BC45;color:#fdf3dc;font:600 13px/1.35 -apple-system,system-ui,sans-serif;text-align:center}
+#toast{white-space:normal;border-radius:18px;width:max-content;text-align:center}
+#splash[hidden]{display:none}
+/* A connection message needs the space, so the circle and symbols make way for it. */
+body:has(#shell-retry:not([hidden])) :is(.sp-ring,.sp-sym){display:none}
+
+/* ---- Home Screen version only ---- */
+#add-home{position:fixed;inset:0;z-index:99;box-sizing:border-box;overflow:auto;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:24px;text-align:center;background:radial-gradient(circle at 50% 35%,#1f7a80 0,#0f3f46 45%,#0b1416 100%);color:#fff;font:17px/1.5 -apple-system,system-ui,sans-serif}
+#add-home img{width:96px;height:96px;border-radius:22px;box-shadow:0 10px 30px rgba(0,0,0,.4)}
+#add-home h1{margin:4px 0 0;font-size:28px}#add-home p{margin:0;color:#dbeeee}
+#add-home ol{margin:12px 0 0;padding:18px 20px 18px 42px;text-align:left;border-radius:18px;background:rgba(11,20,22,.55)}#add-home li{padding:5px 0}#add-home li::marker,#add-home b{color:#F2BC45;font-weight:700}
+#pdf-share{position:fixed;left:24px;right:24px;bottom:calc(90px + env(safe-area-inset-bottom));z-index:60;min-height:52px;border:0;border-radius:999px;background:#F2BC45;color:#0b1416;font:700 17px -apple-system,system-ui,sans-serif}
