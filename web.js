@@ -15,7 +15,9 @@
     document.documentElement.append(d);   // not in body: the app replaces everything in there
   }
 
-  /* PDF reports open the iPhone's share sheet. If iOS wants a fresh tap first, show a button for it. */
+  /* On a phone or iPad, PDF reports open the share sheet. On a computer they go to Downloads as usual.
+     (An iPad calls itself a Mac, but only the iPad has a touch screen.) If iOS wants a fresh tap first, show a button for it. */
+  const phone = /iPhone|iPad|Android/i.test(navigator.userAgent) || (/Mac/.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
   const canShare = f => navigator.canShare && navigator.canShare({ files: [f] });
   const click = HTMLAnchorElement.prototype.click;
   async function sharePdf(a) {
@@ -31,7 +33,7 @@
       document.body.append(b);
     }
   }
-  if (installed || local) {
+  if (phone && (installed || local)) {
     HTMLAnchorElement.prototype.click = function () {
       if (this.download && this.href.startsWith('blob:')) { sharePdf(this).catch(() => alert('Couldn\u2019t open the PDF. Try again.')); return; }
       return click.call(this);
